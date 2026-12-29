@@ -1,7 +1,8 @@
-import type { FaseDaPartida } from '../engine/partida'
+import type { FaseDaPartida, PeriodoDoDia } from '../engine/partida'
 import type { OfertaDeMissoes } from '../engine/ofertaDeMissoes'
 import type { DuracaoDaPartida } from '../ui/duracao'
 import type { Carta } from './cartas'
+import type { Evento } from './eventos'
 import type { Missao } from './missoes'
 
 export interface JogadorDaSala {
@@ -33,7 +34,21 @@ export interface VisaoDaPartida {
   readonly oferta: OfertaDeMissoes | null
   readonly cartasAbertas: readonly Carta[]
   readonly cartasNoMonte: number
+  readonly cartasCompradasNoTurno: number
+  readonly rodada: number
+  readonly periodo: PeriodoDoDia
+  readonly evento: Evento
 }
+
+export type Jogada =
+  | { readonly tipo: 'COMPRAR_DO_MONTE' }
+  | { readonly tipo: 'COMPRAR_ABERTA'; readonly indice: number }
+  | { readonly tipo: 'COMPRAR_MISSOES' }
+  | { readonly tipo: 'ESCOLHER_MISSOES'; readonly nomes: readonly string[] }
+
+export type RespostaDaJogada =
+  | { readonly ok: true }
+  | { readonly ok: false; readonly erro: string }
 
 export type RespostaDaSala =
   | { readonly ok: true; readonly sala: Sala }
@@ -56,6 +71,10 @@ export interface EventosDoCliente {
   'sala:comecar': (
     duracao: DuracaoDaPartida,
     responder: (resposta: RespostaDaSala) => void,
+  ) => void
+  'partida:jogar': (
+    jogada: Jogada,
+    responder: (resposta: RespostaDaJogada) => void,
   ) => void
 }
 
