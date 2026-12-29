@@ -158,7 +158,8 @@ export function Mesa({
       {classificacao === null ? (
         <div className={CLASSES_DA_FAIXA_DE_CARTAS}>
           <CartasDaMesa
-            baralho={partida.baralho}
+            abertas={partida.baralho.abertas}
+            cartasNoMonte={partida.baralho.monte.length}
             abertasViradas={cartasAbertasViradas(evento)}
             onComprarDoMonte={() =>
               onExecutar((atual) => comprarCartaDoMonte(atual))

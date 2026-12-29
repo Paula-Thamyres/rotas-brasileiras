@@ -25,7 +25,7 @@ const pontosDoContorno = contorno
 interface MapaProps {
   readonly donosDasRotas: DonosDasRotas
   readonly jogadores: readonly Jogador[]
-  readonly onEscolherRota: (rota: Rota) => void
+  readonly onEscolherRota?: (rota: Rota) => void
 }
 
 function acionarComTeclado(
@@ -70,7 +70,8 @@ export function Mapa({ donosDasRotas, jogadores, onEscolherRota }: MapaProps) {
         )
         const id = idDaRota(rota)
         const corDoDonoDaRota = corDoDono(donosDasRotas[id])
-        const livre = corDoDonoDaRota === null
+        const livre =
+          corDoDonoDaRota === null && onEscolherRota !== undefined
         const nomeDaRota = `${rota.cidadeA} a ${rota.cidadeB}, ${rota.espacos} espaços`
 
         return (
@@ -84,11 +85,11 @@ export function Mapa({ donosDasRotas, jogadores, onEscolherRota }: MapaProps) {
                 ? 'cursor-pointer outline-none hover:brightness-125 focus-visible:brightness-125'
                 : ''
             }
-            onClick={livre ? () => onEscolherRota(rota) : undefined}
+            onClick={livre ? () => onEscolherRota?.(rota) : undefined}
             onKeyDown={
               livre
                 ? (evento) =>
-                    acionarComTeclado(evento, () => onEscolherRota(rota))
+                    acionarComTeclado(evento, () => onEscolherRota?.(rota))
                 : undefined
             }
           >

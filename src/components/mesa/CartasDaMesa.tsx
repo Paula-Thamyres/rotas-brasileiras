@@ -1,15 +1,17 @@
-import type { Baralho } from '../../engine/baralho'
+import type { Carta } from '../../types/cartas'
 import { CartaNaMesa } from '../cartas/CartaNaMesa'
 
 interface CartasDaMesaProps {
-  readonly baralho: Baralho
+  readonly abertas: readonly Carta[]
+  readonly cartasNoMonte: number
   readonly abertasViradas: boolean
   readonly onComprarDoMonte: () => void
   readonly onComprarAberta: (indice: number) => void
 }
 
 export function CartasDaMesa({
-  baralho,
+  abertas,
+  cartasNoMonte,
   abertasViradas,
   onComprarDoMonte,
   onComprarAberta,
@@ -26,9 +28,9 @@ export function CartasDaMesa({
           className="flex h-24 w-16 cursor-pointer flex-col items-center justify-center rounded-lg border-2 border-white bg-monte text-xs font-bold text-white shadow-md transition hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-destaque"
         >
           Monte
-          <span className="text-sm">{baralho.monte.length}</span>
+          <span className="text-sm">{cartasNoMonte}</span>
         </button>
-        {baralho.abertas.map((carta, indice) => (
+        {abertas.map((carta, indice) => (
           <CartaNaMesa
             key={indice}
             carta={carta}
