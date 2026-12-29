@@ -9,13 +9,24 @@ const BOTAO =
   'w-full cursor-pointer rounded-lg bg-destaque px-4 py-2 font-bold text-sobre-destaque'
 
 export function SalaOnline() {
-  const { sala, visao, erro, souDono, criar, entrar, comecar } = useSala()
+  const { sala, visao, erro, souDono, criar, entrar, comecar, jogar } =
+    useSala()
   const [nome, setNome] = useState('')
   const [codigo, setCodigo] = useState('')
 
   function enviar(evento: SyntheticEvent<HTMLFormElement>) {
     evento.preventDefault()
     void (codigo.trim() === '' ? criar(nome) : entrar(nome, codigo))
+  }
+
+  if (sala?.iniciada && visao !== null) {
+    return (
+      <PartidaOnline
+        visao={visao}
+        erro={erro}
+        onJogar={(jogada) => void jogar(jogada)}
+      />
+    )
   }
 
   return (
@@ -43,8 +54,6 @@ export function SalaOnline() {
               {codigo.trim() === '' ? 'Criar sala' : 'Entrar na sala'}
             </button>
           </form>
-        ) : sala.iniciada && visao !== null ? (
-          <PartidaOnline visao={visao} />
         ) : (
           <SalaDeEspera
             sala={sala}

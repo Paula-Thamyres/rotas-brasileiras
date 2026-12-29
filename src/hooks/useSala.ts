@@ -3,6 +3,7 @@ import { io, type Socket } from 'socket.io-client'
 import type {
   EventosDoCliente,
   EventosDoServidor,
+  Jogada,
   RespostaDaSala,
   Sala,
   VisaoDaPartida,
@@ -84,7 +85,19 @@ export function useSala() {
     )
   }
 
+  async function jogar(jogada: Jogada) {
+    try {
+      const resposta = await conexao
+        .timeout(ESPERA_MAXIMA_EM_MS)
+        .emitWithAck('partida:jogar', jogada)
+
+      setErro(resposta.ok ? null : resposta.erro)
+    } catch {
+      setErro(ERRO_SEM_SERVIDOR)
+    }
+  }
+
   const souDono = sala !== null && sala.jogadores[0].id === conexao.id
 
-  return { sala, visao, erro, souDono, criar, entrar, comecar }
+  return { sala, visao, erro, souDono, criar, entrar, comecar, jogar }
 }
