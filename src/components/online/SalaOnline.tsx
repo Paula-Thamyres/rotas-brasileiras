@@ -1,13 +1,15 @@
 import { useState, type SyntheticEvent } from 'react'
 import { useSala } from '../../hooks/useSala'
 import { TAMANHO_MAXIMO_DO_NOME } from '../../ui/nomes'
+import { PartidaOnline } from './PartidaOnline'
+import { SalaDeEspera } from './SalaDeEspera'
 
 const CAMPO = 'w-full rounded-lg border border-borda bg-interno px-3 py-2'
 const BOTAO =
   'w-full cursor-pointer rounded-lg bg-destaque px-4 py-2 font-bold text-sobre-destaque'
 
 export function SalaOnline() {
-  const { sala, erro, criar, entrar } = useSala()
+  const { sala, visao, erro, souDono, criar, entrar, comecar } = useSala()
   const [nome, setNome] = useState('')
   const [codigo, setCodigo] = useState('')
 
@@ -41,22 +43,14 @@ export function SalaOnline() {
               {codigo.trim() === '' ? 'Criar sala' : 'Entrar na sala'}
             </button>
           </form>
+        ) : sala.iniciada && visao !== null ? (
+          <PartidaOnline visao={visao} />
         ) : (
-          <>
-            <p>
-              Código da sala:{' '}
-              <strong className="text-2xl tracking-widest text-destaque-texto">
-                {sala.codigo}
-              </strong>
-            </p>
-            <ul className="space-y-1">
-              {sala.jogadores.map((jogador) => (
-                <li key={jogador.id} className="rounded-lg bg-interno px-3 py-2">
-                  {jogador.nome}
-                </li>
-              ))}
-            </ul>
-          </>
+          <SalaDeEspera
+            sala={sala}
+            souDono={souDono}
+            onComecar={(duracao) => void comecar(duracao)}
+          />
         )}
         {erro !== null && (
           <p role="alert" className="rounded-lg bg-red-950 p-2 text-sm text-red-200">

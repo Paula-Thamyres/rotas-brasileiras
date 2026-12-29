@@ -5,7 +5,9 @@ import type {
   EventosDoServidor,
   RespostaDaSala,
   Sala,
+  VisaoDaPartida,
 } from '../types/online'
+import type { DuracaoDaPartida } from '../ui/duracao'
 
 const URL_DO_SERVIDOR =
   import.meta.env.VITE_URL_DO_SERVIDOR ?? 'http://localhost:3001'
@@ -20,13 +22,20 @@ export function useSala() {
   )
   const [sala, setSala] = useState<Sala | null>(null)
   const [erro, setErro] = useState<string | null>(null)
+  const [visao, setVisao] = useState<VisaoDaPartida | null>(null)
 
   useEffect(() => {
     conexao.on('sala:atualizada', setSala)
+    conexao.on('partida:atualizada', setVisao)
+    conexao.on('partida:encerrada', (motivo) => {
+      setVisao(null)
+      setErro(motivo)
+    })
     conexao.on('connect', () => setErro(null))
     conexao.on('connect_error', () => setErro(ERRO_SEM_SERVIDOR))
     conexao.on('disconnect', () => {
       setSala(null)
+      setVisao(null)
       setErro('A conexão caiu. Entre na sala de novo.')
     })
     conexao.connect()
@@ -67,5 +76,15 @@ export function useSala() {
     )
   }
 
-  return { sala, erro, criar, entrar }
+  function comecar(duracao: DuracaoDaPartida) {
+    return pedir(() =>
+      conexao
+        .timeout(ESPERA_MAXIMA_EM_MS)
+        .emitWithAck('sala:comecar', duracao),
+    )
+  }
+
+  const souDono = sala !== null && sala.jogadores[0].id === conexao.id
+
+  return { sala, visao, erro, souDono, criar, entrar, comecar }
 }
