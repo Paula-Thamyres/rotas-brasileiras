@@ -14,6 +14,7 @@ import {
   DURACOES_DA_PARTIDA,
   type DuracaoDaPartida,
 } from '../src/ui/duracao'
+import { aplicarJogada } from './jogada'
 import { criarCodigo, criarRegistroDeSalas } from './salas'
 import { visaoDoJogador } from './visao'
 
@@ -36,6 +37,10 @@ function iniciarPartida(sala: Sala, duracao: DuracaoDaPartida) {
     caminhoesDaDuracao(duracao),
   )
 
+  publicarPartida(sala, partida)
+}
+
+function publicarPartida(sala: Sala, partida: Partida) {
   partidas.set(sala.codigo, partida)
   sala.jogadores.forEach((jogador, indice) => {
     servidor
@@ -85,6 +90,29 @@ servidor.on('connection', (conexao) => {
       resposta.sala,
       DURACOES_DA_PARTIDA.includes(duracao) ? duracao : DURACAO_PADRAO,
     )
+  })
+
+  conexao.on('partida:jogar', (jogada, responder) => {
+    if (typeof responder !== 'function') return
+
+    const sala = salas.salaDoJogador(conexao.id)
+    const partida = sala && partidas.get(sala.codigo)
+
+    if (!sala || !partida) {
+      responder({ ok: false, erro: 'Não há partida em andamento.' })
+      return
+    }
+
+    const indice = sala.jogadores.findIndex(({ id }) => id === conexao.id)
+    const resultado = aplicarJogada(partida, indice, jogada)
+
+    if (!resultado.ok) {
+      responder(resultado)
+      return
+    }
+
+    responder({ ok: true })
+    publicarPartida(sala, resultado.partida)
   })
 
   conexao.on('disconnect', () => {
