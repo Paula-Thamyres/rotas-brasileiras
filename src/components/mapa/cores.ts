@@ -1,14 +1,14 @@
 import type { CodigoCor } from '../../types/mapa'
 
 export const COR_DA_ROTA: Readonly<Record<CodigoCor, string>> = {
-  AM: '#3B6D11',
-  CE: '#EF9F27',
-  PA: '#1D9E75',
-  CA: '#993C1D',
-  MA: '#97C459',
-  PM: '#7F77DD',
-  LI: '#378ADD',
-  SE: '#D4537E',
+  AM: '#34D399',
+  CE: '#FBBF24',
+  PA: '#22D3EE',
+  CA: '#FB923C',
+  MA: '#A3E635',
+  PM: '#A78BFA',
+  LI: '#60A5FA',
+  SE: '#F472B6',
   GR: '#B4B2A9',
 }
 
