@@ -42,6 +42,23 @@ describe('salas', () => {
     expect(registro.entrar('extra', 'Caio', 'ABCDE').ok).toBe(false)
   })
 
+  it('só começa com quem criou a sala e dois jogadores', () => {
+    const registro = registroComSala()
+
+    expect(registro.comecar('1').ok).toBe(false)
+    registro.entrar('2', 'Bia', 'ABCDE')
+    expect(registro.comecar('2').ok).toBe(false)
+    expect(registro.comecar('1').ok).toBe(true)
+  })
+
+  it('recusa entrar depois que a partida começou', () => {
+    const registro = registroComSala()
+    registro.entrar('2', 'Bia', 'ABCDE')
+    registro.comecar('1')
+
+    expect(registro.entrar('3', 'Caio', 'ABCDE').ok).toBe(false)
+  })
+
   it('apaga a sala quando o último jogador sai', () => {
     const registro = registroComSala()
 

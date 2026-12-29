@@ -1,4 +1,7 @@
-import { MAXIMO_DE_JOGADORES } from '../src/engine/constantes'
+import {
+  MAXIMO_DE_JOGADORES,
+  MINIMO_DE_JOGADORES,
+} from '../src/engine/constantes'
 import type { RespostaDaSala, Sala } from '../src/types/online'
 import { TAMANHO_MAXIMO_DO_NOME } from '../src/ui/nomes'
 
@@ -51,7 +54,7 @@ export function criarRegistroDeSalas(gerarCodigo: () => string) {
     let codigo = gerarCodigo()
     while (salas.has(codigo)) codigo = gerarCodigo()
 
-    return guardar({ codigo, jogadores: [{ id, nome }] })
+    return guardar({ codigo, jogadores: [{ id, nome }], iniciada: false })
   }
 
   function entrar(
@@ -69,6 +72,8 @@ export function criarRegistroDeSalas(gerarCodigo: () => string) {
 
     if (!sala) return recusar('Sala não encontrada. Confira o código.')
 
+    if (sala.iniciada) return recusar('A partida dessa sala já começou.')
+
     if (sala.jogadores.length >= MAXIMO_DE_JOGADORES) {
       return recusar('Essa sala já está cheia.')
     }
@@ -80,6 +85,25 @@ export function criarRegistroDeSalas(gerarCodigo: () => string) {
     if (nomeRepetido) return recusar('Já existe alguém com esse nome na sala.')
 
     return guardar({ ...sala, jogadores: [...sala.jogadores, { id, nome }] })
+  }
+
+  function comecar(id: string): RespostaDaSala {
+    const sala = salaDoJogador(id)
+
+    if (!sala) return recusar('Você não está em uma sala.')
+    if (sala.iniciada) return recusar('A partida já começou.')
+
+    if (sala.jogadores[0].id !== id) {
+      return recusar('Só quem criou a sala pode começar.')
+    }
+
+    if (sala.jogadores.length < MINIMO_DE_JOGADORES) {
+      return recusar(
+        `São necessários pelo menos ${MINIMO_DE_JOGADORES} jogadores.`,
+      )
+    }
+
+    return guardar({ ...sala, iniciada: true })
   }
 
   function sair(id: string): Sala | null {
@@ -94,10 +118,10 @@ export function criarRegistroDeSalas(gerarCodigo: () => string) {
       return null
     }
 
-    const atualizada = { ...sala, jogadores }
+    const atualizada = { ...sala, jogadores, iniciada: false }
     salas.set(sala.codigo, atualizada)
     return atualizada
   }
 
-  return { criar, entrar, sair }
+  return { criar, entrar, comecar, sair, salaDoJogador }
 }
