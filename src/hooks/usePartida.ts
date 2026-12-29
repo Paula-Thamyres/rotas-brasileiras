@@ -16,7 +16,7 @@ import type { ParticipanteDaPartida } from '../ui/participantes'
 export const ATRASO_DA_JOGADA_DO_COMPUTADOR_EM_MS = 2500
 
 const MENSAGEM_DO_COMPUTADOR_SEM_JOGADA =
-  'O computador nÃ£o encontrou uma jogada possÃ­vel.'
+  'O computador não encontrou uma jogada possível.'
 
 export type AcaoDaPartida = (partida: Partida) => ResultadoDaAcao
 
