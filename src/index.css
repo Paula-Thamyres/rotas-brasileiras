@@ -1,26 +1,26 @@
 @import "tailwindcss";
 
 @theme static {
-  --color-fundo: #1a1033;
-  --color-painel: #2a1b4d;
-  --color-interno: #1a1033;
-  --color-borda: #4c3a7a;
-  --color-botao: #4c3a7a;
+  --color-fundo: #140E2A;
+  --color-painel: #1D1438;
+  --color-interno: #140E2A;
+  --color-borda: #3B2A6B;
+  --color-botao: #3B2A6B;
   --color-botao-hover: #5f4a96;
-  --color-texto: #f5f3ff;
-  --color-suave: #b6a9d9;
-  --color-destaque: #fbbf24;
-  --color-destaque-texto: #fbbf24;
+  --color-texto: #E6EDF3;
+  --color-suave: #C4B5FD;
+  --color-destaque: #F472B6;
+  --color-destaque-texto: #F472B6;
   --color-aviso: #6d28d9;
   --color-ganho: #86efac;
   --color-perda: #fca5a5;
-  --color-sobre-destaque: #1a1033;
+  --color-sobre-destaque: #140E2A;
   --color-sobre-aviso: #ffffff;
-  --color-sombra: #1a1033;
-  --color-monte: #4c3a7a;
+  --color-sombra: #140E2A;
+  --color-monte: #3B2A6B;
   --color-mapa-fundo: #d9d2e6;
   --color-mapa-terra: #ece8f4;
-  --color-mapa-estrada: #4c3a7a;
+  --color-mapa-estrada: #3B2A6B;
 }
 
 [data-periodo='DIA'] {
@@ -30,9 +30,9 @@
   --color-borda: #a899d6;
   --color-botao: #b3a5df;
   --color-botao-hover: #a291d6;
-  --color-texto: #2a1b4d;
+  --color-texto: #1D1438;
   --color-suave: #4a3a78;
-  --color-destaque-texto: #92400e;
+  --color-destaque-texto: #9D174D;
   --color-aviso: #15803d;
   --color-ganho: #15803d;
   --color-perda: #b91c1c;

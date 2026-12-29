@@ -23,7 +23,7 @@ export function CenaDaEstrada({ periodo }: CenaDaEstradaProps) {
       <g className={classesDeVisibilidade(ehDia)}>
         <g
           className="cena-raios"
-          stroke="#fbbf24"
+          stroke="#F472B6"
           strokeWidth="2"
           strokeLinecap="round"
         >
@@ -38,10 +38,10 @@ export function CenaDaEstrada({ periodo }: CenaDaEstradaProps) {
             />
           ))}
         </g>
-        <circle cx="30" cy="16" r="7" fill="#fbbf24" />
+        <circle cx="30" cy="16" r="7" fill="#F472B6" />
       </g>
       <g className={classesDeVisibilidade(!ehDia)}>
-        <circle cx="30" cy="16" r="7" fill="#f5f3ff" />
+        <circle cx="30" cy="16" r="7" fill="#E6EDF3" />
         <circle cx="27.5" cy="14.5" r="1.6" fill="#d9d2e6" />
         <circle cx="32" cy="19" r="2" fill="#d9d2e6" />
         <circle cx="75" cy="12" r="1.2" fill="#fde68a" />
@@ -63,9 +63,9 @@ export function CenaDaEstrada({ periodo }: CenaDaEstradaProps) {
           <polygon points="32,40 56,33 56,47" fill="#fde68a" opacity="0.5" />
         </g>
         <rect x="0" y="30" width="22" height="14" rx="2" fill="#6d28d9" />
-        <rect x="22" y="35" width="10" height="9" rx="2" fill="#fbbf24" />
-        <circle cx="7" cy="46" r="3.5" fill="#1a1033" />
-        <circle cx="26" cy="46" r="3.5" fill="#1a1033" />
+        <rect x="22" y="35" width="10" height="9" rx="2" fill="#F472B6" />
+        <circle cx="7" cy="46" r="3.5" fill="#140E2A" />
+        <circle cx="26" cy="46" r="3.5" fill="#140E2A" />
       </g>
     </svg>
   )
